@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<title>HAZARD STUDIO — цифровые продукты</title>
+<meta name="description" content="HAZARD STUDIO — каталог цифровых продуктов с доступом прямо в браузере.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/logo.jpg"><link rel="apple-touch-icon" href="/logo.jpg">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#08080a;--bg2:#0e0e12;--card:#131318;--card2:#18181f;--line:#24242d;--line2:#33333f;--text:#f3f3f6;--muted:#8b8b99;--dim:#5f5f6b;
+--acc:#ff4d2e;--acc2:#ff8a3d;--glow:rgba(255,77,46,.35);--ok:#3ddc97;--warn:#ffb547;--bad:#ff5d6c;--r:18px;--disp:'Unbounded',system-ui,sans-serif;--body:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 var(--body);min-height:100vh;overflow-x:hidden}
+body:before{content:'';position:fixed;inset:-20% -10% auto;height:70vh;background:radial-gradient(50% 50% at 70% 30%,rgba(255,77,46,.13),transparent 70%),radial-gradient(40% 40% at 15% 10%,rgba(255,138,61,.07),transparent 70%);pointer-events:none;z-index:0}
+body:after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(#000,transparent 70%);pointer-events:none;z-index:0}
+a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 20px calc(90px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);background:rgba(8,8,10,.72);border-bottom:1px solid rgba(255,255,255,.05)}
+.bar{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px}
+.logo{font:800 17px/1 var(--disp);letter-spacing:.08em;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-style:normal;font-size:13px;color:#140604;box-shadow:0 0 24px var(--glow)}
+.logo span{color:var(--muted);font-weight:500}
+.logo i{position:relative;overflow:hidden}.logo i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ava{overflow:hidden;flex:none}.ava img{width:100%;height:100%;object-fit:cover;display:block}
+/* заявки */
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--line2);background:var(--bg2);color:var(--muted);border-radius:99px;padding:7px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.chip.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#160503;border-color:transparent}
+.req{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;animation:rise .4s both;transition:border-color .2s}
+.req:hover{border-color:var(--line2)}.req .rc{position:relative;background:#101014;min-height:150px}
+.req .rc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.req .rc .ph{position:absolute;inset:0;display:grid;place-items:center;font:800 40px var(--disp);color:rgba(255,255,255,.08);background:radial-gradient(60% 80% at 70% 20%,rgba(255,77,46,.22),transparent),linear-gradient(160deg,#17171d,#0c0c0f)}
+.req .rb{padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.req .who{display:flex;align-items:center;gap:10px;min-width:0}.req .who .ava{width:34px;height:34px}.req .who b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.req .bought{color:var(--muted);font-size:13.5px}.req .bought b{color:var(--text);font-family:var(--disp);font-size:15px}
+.req .wait{display:flex;align-items:center;gap:8px;color:var(--warn);font-weight:700;font-size:13px}.req .wait:before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor;animation:pulse 1.6s infinite}
+.req .done{font-weight:700;font-size:13px}.req .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.req .acts .btn{flex:1;min-width:120px}
+@keyframes pulse{50%{opacity:.35}}
+.sh.wrapme{flex-wrap:wrap;align-items:flex-start}.sh.wrapme>div:first-child{flex:1 1 260px}
+.reasons{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}.reasons label{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--bg2);color:var(--text);font-size:14px;cursor:pointer;margin:0}
+.reasons input{width:16px;height:16px;accent-color:var(--acc)}
+.done-ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:28px;margin:6px auto 14px;background:rgba(255,181,71,.12);border:1px solid rgba(255,181,71,.3)}
+@media (max-width:560px){.req{grid-template-columns:1fr}.req .rc{min-height:0;aspect-ratio:16/8}}
+nav.top{display:flex;gap:4px;margin-left:auto;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px}
+nav.top button{border:0;background:none;padding:8px 14px;border-radius:10px;color:var(--muted);font-weight:600;cursor:pointer;transition:.2s}
+nav.top button.on{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+nav.top button:hover{color:var(--text)}
+.uchip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:4px 12px 4px 4px;background:var(--bg2);cursor:pointer;font-weight:600;font-size:13px;white-space:nowrap}
+.ava{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#2a2a33,#1a1a20);display:grid;place-items:center;font-weight:700;font-size:12px;border:1px solid var(--line2)}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s,opacity .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}.btn[disabled]{opacity:.5;pointer-events:none}
+.btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#160503;box-shadow:0 8px 28px -8px var(--glow)}.btn.pri:hover{box-shadow:0 10px 36px -6px var(--glow)}
+.btn.gh{background:var(--card2);border:1px solid var(--line2)}.btn.gh:hover{background:#1f1f28}
+.btn.bad{background:rgba(255,93,108,.12);color:var(--bad);border:1px solid rgba(255,93,108,.25)}
+.btn.ok{background:rgba(61,220,151,.12);color:var(--ok);border:1px solid rgba(61,220,151,.25)}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:10px}.btn.w{width:100%}
+.hero{padding:64px 0 36px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--acc2)}
+.eyebrow:before{content:'';width:22px;height:1px;background:currentColor}
+h1{font:800 clamp(34px,6.2vw,72px)/1 var(--disp);letter-spacing:-.02em;margin:18px 0 18px}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--acc),var(--acc2) 60%,#ffd2a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:17px;max-width:520px;margin:0}
+.hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.hstats div{background:var(--bg2);padding:18px}.hstats b{display:block;font:700 22px var(--disp)}.hstats span{color:var(--muted);font-size:12px}
+.ann{margin:0 0 20px;padding:14px 18px;border-radius:14px;border:1px solid rgba(255,138,61,.25);background:linear-gradient(90deg,rgba(255,77,46,.08),transparent);color:#ffd9c2}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 18px}
+.sh h2{font:700 22px var(--disp);margin:0;letter-spacing:-.01em}.sh p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.pc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s;display:flex;flex-direction:column;animation:rise .5s both}
+.pc:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 24px 60px -28px rgba(255,77,46,.35)}
+.cov{aspect-ratio:16/10;background:#101014;position:relative;overflow:hidden}
+.cov img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.pc:hover .cov img{transform:scale(1.05)}
+.cov .ph{position:absolute;inset:0;display:grid;place-items:center;font:800 54px var(--disp);color:rgba(255,255,255,.06);background:radial-gradient(60% 80% at 70% 20%,rgba(255,77,46,.22),transparent),linear-gradient(160deg,#17171d,#0c0c0f)}
+.cov:after{content:'';position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(transparent,rgba(19,19,24,.9))}
+.badge{position:absolute;top:12px;left:12px;z-index:2;font-size:11px;font-weight:700;padding:5px 10px;border-radius:99px;background:rgba(8,8,10,.7);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08)}
+.badge.ok{color:var(--ok)}.badge.own{color:var(--acc2)}
+.pb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pb h3{margin:0;font:700 16px/1.3 var(--disp);letter-spacing:-.01em}
+.pb p{margin:0;color:var(--muted);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pf{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px}
+.price{font:700 20px var(--disp)}.price small{font:500 12px var(--body);color:var(--muted);margin-left:6px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;border:1px dashed var(--line2);border-radius:var(--r);color:var(--muted)}
+.sk{background:linear-gradient(90deg,#131318,#1b1b22,#131318);background-size:200% 100%;animation:sh 1.4s infinite;border-radius:var(--r);height:320px}
+@keyframes sh{to{background-position:-200% 0}}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.panel h3{margin:0 0 6px;font:700 17px var(--disp)}.panel>p{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 6px;letter-spacing:.02em}
+input,textarea,select{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,77,46,.12)}
+textarea{resize:vertical;min-height:90px}.f{margin-bottom:14px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>.grow{flex:1;min-width:140px}
+.fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.list{display:flex;flex-direction:column;gap:10px}
+.li{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+.li .th{width:64px;height:44px;border-radius:9px;overflow:hidden;flex:none;background:#16161b;display:grid;place-items:center;font:800 13px var(--disp);color:var(--dim)}
+.li .th img{width:100%;height:100%;object-fit:cover}.li .tx{flex:1;min-width:0}.li b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li small{color:var(--muted);font-size:12.5px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700}.st:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.s-cancelled{color:var(--dim)}.s-active,.s-approved{color:var(--ok)}.s-pending,.s-exhausted,.s-used{color:var(--warn)}.s-expired,.s-disabled{color:var(--dim)}.s-revoked,.s-rejected{color:var(--bad)}
+.login{max-width:440px;margin:60px auto;text-align:center}.login .panel{text-align:left}
+.code-in{font:700 22px var(--disp);letter-spacing:.3em;text-align:center;text-transform:uppercase}
+.prof{display:flex;align-items:center;gap:16px;margin:36px 0 8px}.prof .ava{width:58px;height:58px;font-size:20px}
+.prof h2{margin:0;font:700 24px var(--disp)}.prof small{color:var(--muted)}
+/* admin */
+.adm{display:grid;grid-template-columns:220px 1fr;gap:22px;margin-top:30px}
+.side{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:8px}
+.side button{text-align:left;border:0;background:none;padding:10px 12px;border-radius:10px;color:var(--muted);font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.side button.on{background:var(--card2);color:var(--text)}.side button:hover{color:var(--text)}
+.cnt{font-size:11px;background:var(--acc);color:#160503;border-radius:99px;padding:1px 7px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.kpi span{color:var(--muted);font-size:12px}.kpi b{display:block;font:700 26px var(--disp);margin-top:6px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}.tbl th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;padding:10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}.tbl tr:last-child td{border:0}.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.chk{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600}.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.drop{border:1px dashed var(--line2);border-radius:12px;padding:14px;color:var(--muted);font-size:13px;text-align:center;cursor:pointer;position:relative}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}.drop.has{border-color:var(--acc);color:var(--text)}
+.out{background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:12px;max-height:220px;overflow:auto;white-space:pre-wrap}
+/* modal, toast */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;animation:fade .2s}
+.md{width:100%;max-width:560px;max-height:calc(100vh - 40px);overflow:auto;background:var(--card);border:1px solid var(--line2);border-radius:22px;animation:pop .28s cubic-bezier(.2,.9,.3,1.2)}
+.md .cov{aspect-ratio:16/8}.mdb{padding:22px}.mdb h2{font:700 22px var(--disp);margin:0 0 8px}.mdb .desc{color:var(--muted);white-space:pre-wrap;margin:0 0 18px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}.facts div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px}.facts span{display:block;color:var(--muted);font-size:11.5px}.facts b{font:700 15px var(--disp)}
+.terms{font-size:12.5px;color:var(--muted);border-left:2px solid var(--acc);padding:2px 0 2px 12px;margin:0 0 18px}
+.x{position:sticky;top:12px;float:right;margin:12px 12px -48px 0;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:rgba(8,8,10,.7);cursor:pointer;font-size:18px}
+.pay{background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:14px;margin-bottom:14px}.pay div{display:flex;justify-content:space-between;gap:10px;padding:5px 0}.pay span{color:var(--muted)}
+@keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+#toasts{position:fixed;z-index:80;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;width:min(420px,calc(100vw - 32px))}
+.toast{padding:13px 16px;border-radius:14px;background:#1b1b22;border:1px solid var(--line2);box-shadow:0 20px 50px -10px #000;font-weight:600;animation:pop .3s;display:flex;gap:10px;align-items:center}
+.toast.ok{border-color:rgba(61,220,151,.35)}.toast.ok:before{content:'✓';color:var(--ok)}.toast.bad{border-color:rgba(255,93,108,.4)}.toast.bad:before{content:'!';color:var(--bad)}
+#viewer{position:fixed;inset:0;z-index:70;background:#000;display:flex;flex-direction:column}
+#viewer .vb{display:flex;align-items:center;gap:12px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));background:#0b0b0e;border-bottom:1px solid var(--line)}
+#viewer iframe{flex:1;border:0;width:100%;background:#fff}
+.mob{display:none}
+.hidden{display:none!important}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:36px;gap:24px}.two{grid-template-columns:1fr}.adm{grid-template-columns:1fr}
+.side{position:static;flex-direction:row;overflow-x:auto;scrollbar-width:none}.side button{flex:none}nav.top{display:none}
+.mob{display:flex;position:fixed;z-index:30;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:rgba(19,19,24,.88);backdrop-filter:blur(18px);border:1px solid var(--line2);border-radius:18px;padding:6px;gap:4px}
+.mob button{flex:1;border:0;background:none;padding:9px 4px;border-radius:12px;color:var(--muted);font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.mob button i{font-style:normal;font-size:18px}.mob button.on{background:var(--card2);color:var(--text)}
+.uchip{margin-left:auto}.facts{grid-template-columns:1fr 1fr}.md{border-radius:22px 22px 0 0;max-height:92vh}.ov{align-items:flex-end;padding:0}}
+@media (max-width:480px){.wrap{padding-left:14px;padding-right:14px}.bar{padding:12px 14px}.grid{grid-template-columns:1fr}.hstats b{font-size:18px}.logo span{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo" onclick="go('catalog')"><i>HZ<img src="/logo.jpg" alt="" onerror="this.remove()"></i>HAZARD <span>STUDIO</span></div>
+  <nav class="top" id="topnav"></nav>
+  <div id="uchip"></div>
+</div></header>
+<main class="wrap" id="app"></main>
+<div class="mob" id="mobnav"></div>
+<div id="toasts"></div>
+<div id="modal"></div>
+<script>
+'use strict';
+const tg=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
+const S={me:null,products:[],cfg:{},view:'catalog',admTab:'dash',adm:{}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rub=n=>Number(n||0).toLocaleString('ru-RU')+' ₽';
+const dur=d=>d?d+' '+plural(d,'день','дня','дней'):'Бессрочно';
+const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m>1&&m<5?b:m==1?a:c};
+const dt=s=>s?new Date(s).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'бессрочно';
+const ST={active:'Активен',expired:'Истёк',revoked:'Отозван',exhausted:'Лимит исчерпан',disabled:'Товар отключён',pending:'Ждёт решения',approved:'Принята',rejected:'Отклонена',cancelled:'Отменён'};
+const ava=(u,cls='ava')=>`<div class="${cls}">${u&&u.avatar_url?`<img src="${esc(u.avatar_url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${u&&u.avatar_url?'':esc(((u&&(u.first_name||u.username))||'U')[0].toUpperCase())}</div>`;
+const uname=u=>u.username?'@'+u.username:([u.first_name,u.last_name].filter(Boolean).join(' ')||'ID '+(u.user_id||u.telegram_id));
+const stb=s=>`<span class="st s-${s}">${ST[s]||s}</span>`;
+function toast(m,t='ok'){const e=document.createElement('div');e.className='toast '+t;e.textContent=m;$('#toasts').append(e);setTimeout(()=>e.remove(),3800)}
+async function api(p,o={}){o.credentials='same-origin';o.headers=o.headers||{};const t=localStorage.getItem('hz_t');if(t)o.headers.Authorization='Bearer '+t;
+  if(o.json!==undefined){o.body=JSON.stringify(o.json);o.headers['Content-Type']='application/json';o.method=o.method||'POST'}
+  const r=await fetch(p,o);let d={};try{d=await r.json()}catch{}
+  if(r.status===401&&p!=='/api/me'){S.me=null;render()}
+  if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Ошибка '+r.status);return d}
+function busy(b,on){if(!b)return;b.disabled=on;if(on){b.dataset.t=b.innerHTML;b.innerHTML='…'}else if(b.dataset.t)b.innerHTML=b.dataset.t}
+function confirmBox(text,ok='Подтвердить',danger=true){return new Promise(res=>{modal(`<div class="mdb"><h2>Вы уверены?</h2><p class="desc">${esc(text)}</p><div class="row"><button class="btn gh grow" id="cN">Отмена</button><button class="btn ${danger?'bad':'pri'} grow" id="cY">${esc(ok)}</button></div></div>`,()=>res(false));$('#cN').onclick=()=>{close();res(false)};$('#cY').onclick=()=>{close(true);res(true)}})}
+let onClose=null;function modal(h,cb){onClose=cb||null;$('#modal').innerHTML=`<div class="ov" id="ov"><div class="md">${h}</div></div>`;$('#ov').onclick=e=>{if(e.target.id==='ov')close()};document.body.style.overflow='hidden'}
+function close(silent){$('#modal').innerHTML='';document.body.style.overflow='';if(!silent&&onClose)onClose();onClose=null}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#viewer'))closeViewer();else close()}});
+
+/* ---------- auth ---------- */
+async function boot(){
+  if(tg){try{tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#08080a');tg.setBackgroundColor&&tg.setBackgroundColor('#08080a')}catch{}
+    try{const d=await api('/api/auth/telegram',{json:{init_data:tg.initData}});localStorage.setItem('hz_t',d.token)}catch(e){toast('Telegram: '+e.message,'bad')}}
+  await Promise.all([loadMe(),loadProducts(),api('/api/config').then(c=>S.cfg=c).catch(()=>{})]);
+  const h=location.hash.slice(1);if(['catalog','profile','admin'].includes(h))S.view=h;render()}
+async function loadMe(){try{S.me=await api('/api/me')}catch{S.me=null}}
+async function loadProducts(){try{S.products=await api('/api/products')}catch{S.products=null}}
+async function linkLogin(btn){const c=$('#lc').value.trim();if(!c)return toast('Введите код из бота','bad');busy(btn,1);
+  try{const d=await api('/api/auth/link',{json:{code:c}});localStorage.setItem('hz_t',d.token);await loadMe();toast('Вы вошли');render()}catch(e){toast(e.message,'bad')}busy(btn,0)}
+async function logout(){if(!await confirmBox('Выйти из аккаунта на этом устройстве?','Выйти'))return;try{await api('/api/auth/logout',{method:'POST'})}catch{}localStorage.removeItem('hz_t');S.me=null;go('catalog')}
+
+/* ---------- shell ---------- */
+function go(v){S.view=v;history.replaceState(null,'','#'+v);render();window.scrollTo({top:0,behavior:'smooth'})}
+function navItems(){const n=[['catalog','Каталог','◆'],['profile','Профиль','●']];return n}
+function render(){
+  $('#topnav').innerHTML=navItems().map(([k,t])=>`<button class="${S.view==k?'on':''}" onclick="go('${k}')">${t}</button>`).join('');
+  $('#mobnav').innerHTML=navItems().map(([k,t,i])=>`<button class="${S.view==k?'on':''}" onclick="go('${k}')"><i>${i}</i>${t}</button>`).join('');
+  const m=S.me;$('#uchip').innerHTML=m?`<div class="uchip" onclick="go('profile')">${ava(m)}${esc(m.first_name||('@'+(m.username||m.telegram_id)))}</div>`:`<button class="btn pri sm" onclick="go('profile')">Войти</button>`;
+  if(S.view==='admin'&&!(m&&m.is_admin))S.view='catalog';
+  ({catalog:vCatalog,profile:vProfile,admin:vAdmin})[S.view]()}
+const owned=id=>S.me&&S.me.products.find(g=>g.product_id===id&&g.status==='active');
+function cover(p,cls=''){return `<div class="cov ${cls}">${p.cover_url?`<img src="${esc(p.cover_url)}" alt="${esc(p.name)}" loading="lazy">`:`<div class="ph">${esc((p.name||'H')[0])}</div>`}</div>`}
+
+/* ---------- catalog ---------- */
+function vCatalog(){const ps=S.products;
+  $('#app').innerHTML=`<section class="hero"><div><span class="eyebrow">${S.cfg.site_counter_enabled?`• ${Number(S.cfg.site_counter||0).toLocaleString('ru-RU')} ${esc(S.cfg.site_counter_label||'пользователей на сайте')}`:'Digital products'}</span><h1>${esc(S.cfg.site_title||'Цифровые продукты без лишних шагов')}</h1>
+  <p class="lead">${esc(S.cfg.site_subtitle||'Оплати переводом, дождись подтверждения — и открывай продукты прямо в браузере.')}</p>
+  <div class="row" style="margin-top:26px"><a class="btn pri" href="#grid">Смотреть каталог</a>${S.me?`<button class="btn gh" onclick="go('profile')">Мои покупки</button>`:`<button class="btn gh" onclick="go('profile')">Войти</button>`}</div></div>
+  <div class="hstats"><div><b>${ps?ps.length:'—'}</b><span>продуктов</span></div><div><b>24/7</b><span>доступ онлайн</span></div><div><b>${S.me?S.me.products.filter(g=>g.status==='active').length:'0'}</b><span>твоих доступов</span></div></div></section>
+  ${S.cfg.announcement?`<div class="ann">${esc(S.cfg.announcement)}</div>`:''}
+  <div class="sh" id="grid"><div><h2>Каталог</h2><p>Выбери продукт, чтобы увидеть детали</p></div></div>
+  <div class="grid">${ps===null?'<div class="empty">Каталог временно недоступен. Обновите страницу.</div>':!ps.length?'<div class="empty">Товаров пока нет — скоро появятся.</div>':ps.map((p,i)=>card(p,i)).join('')}</div>`}
+function card(p,i){const o=owned(p.id);return `<article class="pc" style="animation-delay:${Math.min(i,8)*50}ms" onclick="productModal(${p.id})">
+  ${cover(p)}<span class="badge ${o?'own':'ok'}">${o?'● У вас есть доступ':'● Доступен'}</span>
+  <div class="pb"><h3>${esc(p.name)}</h3><p>${esc(p.description||'')}</p><div class="meta"><span class="tag">⏳ ${dur(p.duration_days)}</span></div>
+  <div class="pf"><div class="price">${rub(p.price)}</div><button class="btn ${o?'gh':'pri'} sm" onclick="event.stopPropagation();${o?`openProduct(${p.id},this)`:`productModal(${p.id})`}">${o?'Открыть':'Купить'}</button></div></div></article>`}
+function productModal(id){const p=S.products.find(x=>x.id===id);if(!p)return;const o=owned(id);
+  modal(`<button class="x" onclick="close()">×</button>${cover(p)}<div class="mdb"><h2>${esc(p.name)}</h2><p class="desc">${esc(p.description||'Описание скоро появится.')}</p>
+  <div class="facts"><div><span>Стоимость</span><b>${rub(p.price)}</b></div><div><span>Срок доступа</span><b>${dur(p.duration_days)}</b></div><div><span>Статус</span><b style="color:var(--ok)">Доступен</b></div></div>
+  <p class="terms">Как купить: переведите точную сумму и обязательно прикрепите фотографию чека. Без фото чека заявка не отправится. После проверки администратором доступ откроется автоматически, а бот пришлёт уведомление. Продукт работает прямо в браузере, скачивание не требуется.${p.duration_days?` Срок отсчитывается с момента выдачи доступа; по окончании доступ закрывается автоматически.`:''}</p>
+  ${o?`<button class="btn pri w" onclick="openProduct(${id},this)">▶ Открыть продукт</button>`:S.me?`<button class="btn pri w" onclick="buy(${id},this)">Купить за ${rub(p.price)}</button>`:`<button class="btn pri w" onclick="close();go('profile')">Войти, чтобы купить</button>`}</div>`)}
+async function buy(id,btn){busy(btn,1);try{const d=await api('/api/orders',{json:{product_id:id}});payModal(d)}catch(e){toast(e.message,'bad');busy(btn,0)}}
+function payModal(d){const o=d.order,p=d.payment;
+  if(o.submitted_at||o.receipt_file)return waitModal(o);
+  modal(`<button class="x" onclick="close()">×</button><div class="mdb"><span class="eyebrow">Заказ ${esc(o.id)}</span><h2 style="margin-top:12px">Оплата на Сбер</h2>
+  <p class="desc">1. Переведите точную сумму.<br>2. Обязательно прикрепите фотографию чека (JPG, PNG или WEBP).<br>3. После загрузки фото заявка уйдёт на проверку. Без чека отправить её нельзя.</p>
+  <div class="pay"><div><span>Сумма</span><b>${rub(p.amount)}</b></div><div><span>Банк</span><b>${esc(p.bank)}</b></div><div><span>Номер</span><b class="mono" style="cursor:pointer" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(p.phone)}');toast('Скопировано')">${esc(p.phone)} ⧉</b></div><div><span>Получатель</span><b>${esc(p.recipient)}</b></div></div>
+  <div class="drop f" id="rd"><input type="file" id="rf" accept="image/jpeg,image/png,image/webp" required onchange="$('#rd').classList.add('has');$('#rd span').textContent='✓ '+this.files[0].name"><span>📷 ОБЯЗАТЕЛЬНО: прикрепить фото чека</span></div>
+  <button class="btn pri w" onclick="submitPaid('${esc(o.id)}',this)">📨 Отправить чек на проверку</button>
+  <button class="btn gh w" style="margin-top:8px" onclick="cancelOrder('${esc(o.id)}',this)">Отменить заказ</button></div>`)}
+function waitModal(o){modal(`<button class="x" onclick="close()">×</button><div class="mdb" style="text-align:center"><div class="done-ic">⏳</div><h2>Заявка отправлена</h2>
+  <p class="desc">Подождите, пока вашу заявку примут. Администратор проверит перевод и откроет доступ — сообщение придёт в Telegram-бота, а продукт появится в «Профиле».</p>
+  <button class="btn pri w" onclick="close();go('profile')">Понятно</button></div>`)}
+async function submitPaid(id,btn){const f=$('#rf')?.files?.[0];if(!f)return toast('Сначала прикрепите фотографию чека','bad');if(!f.type.startsWith('image/'))return toast('Нужна фотография, PDF не подходит','bad');busy(btn,1);
+  try{const fd=new FormData();fd.append('file',f);await api('/api/orders/'+id+'/receipt',{method:'POST',body:fd});await loadMe();render();waitModal({id})}catch(e){toast(e.message,'bad');busy(btn,0)}}
+async function cancelOrder(id,btn){busy(btn,1);try{await api('/api/orders/'+id+'/cancel',{method:'POST'});close();toast('Заказ отменён');await loadMe();render()}catch(e){toast(e.message,'bad');busy(btn,0)}}
+async function openProduct(id,btn){busy(btn,1);try{const r=await api('/api/products/'+id+'/open',{method:'POST'});close();const p=(S.me.products.find(g=>g.product_id===id)||{}).name||'';
+  document.body.insertAdjacentHTML('beforeend',`<div id="viewer"><div class="vb"><button class="btn gh sm" onclick="closeViewer()">← Назад</button><b style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p)}</b><span class="logo" style="font-size:12px"><i style="width:22px;height:22px;font-size:10px">HZ<img src="/logo.jpg" alt="" onerror="this.remove()"></i></span></div>
+  <iframe src="${r.url}" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-pointer-lock" referrerpolicy="no-referrer" allow="fullscreen; autoplay; clipboard-write"></iframe></div>`);document.body.style.overflow='hidden';loadMe()}catch(e){toast(e.message,'bad')}busy(btn,0)}
+function closeViewer(){const v=$('#viewer');if(v)v.remove();document.body.style.overflow='';render()}
+
+/* ---------- profile ---------- */
+function vProfile(){const m=S.me;
+  if(!m){$('#app').innerHTML=`<div class="login"><span class="eyebrow">Вход</span><h1 style="font-size:34px">Твой аккаунт</h1><p class="lead" style="margin:0 auto 24px">В Telegram вход происходит автоматически. В обычном браузере используй одноразовый код.</p>
+  <div class="panel"><ol style="margin:0 0 16px;padding-left:18px;color:var(--muted);font-size:13.5px"><li>Открой бота${S.cfg.bot_username?` <a href="https://t.me/${esc(S.cfg.bot_username)}" target="_blank">@${esc(S.cfg.bot_username)}</a>`:''} и отправь <b>/link</b></li><li>Введи полученный код ниже</li></ol>
+  <input id="lc" class="code-in f" maxlength="12" placeholder="A1B2C3" autocomplete="one-time-code" onkeydown="event.key==='Enter'&&linkLogin()"><button class="btn pri w" onclick="linkLogin(this)">Войти</button></div></div>`;return}
+  const act=m.products.filter(g=>g.status==='active'),rest=m.products.filter(g=>g.status!=='active'),pend=(m.orders||[]).filter(o=>o.status==='pending');
+  $('#app').innerHTML=`<div class="prof">${ava(m)}<div style="flex:1"><h2>${esc([m.first_name,m.last_name].filter(Boolean).join(' ')||'Пользователь')}</h2><small>${m.username?'@'+esc(m.username)+' · ':''}ID ${m.telegram_id}${m.is_admin?' · <span style="color:var(--acc2)">Администратор</span>':''}</small></div>
+  <button class="btn gh sm" onclick="logout()">Выйти</button></div>
+  <div class="sh"><div><h2>Мои продукты</h2><p>Открываются прямо в браузере</p></div><button class="btn pri sm" onclick="go('catalog')">+ Купить</button></div>
+  <div class="grid">${act.length?act.map(g=>`<article class="pc" onclick="openProduct(${g.product_id},this.querySelector('button'))">${cover(g)}<span class="badge own">● Активен</span><div class="pb"><h3>${esc(g.name)}</h3>
+  <div class="meta"><span class="tag">до ${dt(g.expires_at)}</span>${g.max_opens?`<span class="tag">открытий ${g.opens_used}/${g.max_opens}</span>`:''}</div><div class="pf"><span></span><button class="btn pri sm">▶ Открыть</button></div></div></article>`).join(''):`<div class="empty">Пока нет активных продуктов.<br><br><button class="btn pri sm" onclick="go('catalog')">Перейти в каталог</button></div>`}</div>
+  ${pend.length?`<div class="sh"><div><h2>Заказы в обработке</h2></div></div><div class="list">${pend.map(o=>`<div class="li"><div class="tx"><b>${esc(o.product_name)} · ${rub(o.price)}</b><small>Заказ ${esc(o.id)} · ${o.submitted_at||o.receipt_file?'⏳ ждёт, пока заявку примут':'ожидает оплату'}</small></div>${o.submitted_at||o.receipt_file?stb('pending'):`<button class="btn pri sm" onclick="buy(${o.product_id},this)">Оплатить</button>`}</div>`).join('')}</div>`:''}
+  ${rest.length?`<div class="sh"><div><h2>История доступа</h2></div></div><div class="list">${rest.map(g=>`<div class="li"><div class="tx"><b>${esc(g.name)}</b><small>до ${dt(g.expires_at)}</small></div>${stb(g.status)}</div>`).join('')}</div>`:''}
+  <div class="panel" style="margin-top:28px"><h3>Поддержка</h3><p>Напиши менеджеру прямо в Telegram-боте — кнопка «Поддержка» или команда /support. Ответ придёт в тот же чат.</p>${S.cfg.bot_username?`<a class="btn gh" href="https://t.me/${esc(S.cfg.bot_username)}?start=support" target="_blank">Открыть бота</a>`:''}</div>`;
+}
+
+/* ---------- admin ---------- */
+const TABS=[['dash','Обзор'],['requests','Заявки'],['products','Товары'],['grants','Доступы'],['users','Пользователи'],['settings','Настройки']];
+const sideBtns=()=>TABS.map(([k,t])=>`<button class="${S.admTab==k?'on':''}" onclick="admGo('${k}')">${t}${k==='requests'&&S.adm.pending?`<span class="cnt">${S.adm.pending}</span>`:''}</button>`).join('');
+const sideRefresh=()=>{const e=$('.side');if(e)e.innerHTML=sideBtns()};
+function vAdmin(){$('#app').innerHTML=`<div class="adm"><aside class="side">${sideBtns()}</aside><section id="ac"><div class="sk" style="height:200px"></div></section></div>`;admLoad()}
+function admGo(t){S.admTab=t;vAdmin()}
+async function admLoad(){const t=S.admTab,ac=$('#ac');try{
+  if(t==='dash'){const s=await api('/api/admin/stats');S.adm.pending=s.requests_pending;sideRefresh();
+    ac.innerHTML=`<div class="sh" style="margin-top:0"><div><h2>Обзор</h2><p>Данные из общей базы сайта и бота</p></div></div><div class="kpis">${[['Пользователи',s.users],['Товары (активные)',s.products_active+' / '+s.products],['Активные доступы',s.grants_active],['Заявки ждут',s.requests_pending],['Принято заявок',s.orders_approved],['Отклонено',s.orders_rejected],['Выручка',rub(s.revenue)],['Сообщений поддержки',s.support_messages]].map(([a,b])=>`<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+    <div class="row" style="margin-top:18px"><button class="btn pri" onclick="admGo('requests')">Открыть заявки${s.requests_pending?' ('+s.requests_pending+')':''}</button><button class="btn gh" onclick="productForm()">+ Новый товар</button><button class="btn gh" onclick="admGo('grants')">Выдать доступ</button></div>`}
+  if(t==='products'){const ps=S.adm.products=await api('/api/admin/products');
+    ac.innerHTML=`<div class="sh" style="margin-top:0"><div><h2>Товары</h2><p>${ps.length} шт. · изменения сразу видны в каталоге</p></div><button class="btn pri sm" onclick="productForm()">+ Добавить</button></div>
+    <div class="list">${ps.map(p=>`<div class="li"><div class="th">${p.cover_url?`<img src="${esc(p.cover_url)}" alt="">`:esc(p.name[0])}</div><div class="tx"><b>#${p.id} ${esc(p.name)}</b><small>${rub(p.price)} · ${dur(p.duration_days)} · доступов: ${p.grants}</small></div>
+    ${stb(p.active?'active':'disabled')}<div class="row"><button class="btn gh sm" onclick="toggleP(${p.id},${p.active?0:1},this)">${p.active?'Отключить':'Включить'}</button><button class="btn gh sm" onclick="productForm(${p.id})">Изменить</button><button class="btn bad sm" onclick="delP(${p.id})">Удалить</button></div></div>`).join('')||'<div class="empty">Товаров нет. Создайте первый.</div>'}</div>`}
+  if(t==='grants'){const [gs,ps]=await Promise.all([api('/api/admin/grants'),api('/api/admin/products')]);
+    ac.innerHTML=`<div class="panel"><h3>Ручная выдача доступа</h3><p>Если доступ уже активен — срок прибавится к оставшемуся. 0 дней = бессрочно.</p>
+    <div class="fr"><div class="f"><label>Telegram ID</label><input id="gu" type="number" placeholder="123456789"></div><div class="f"><label>Товар</label><select id="gp">${ps.map(p=>`<option value="${p.id}">#${p.id} ${esc(p.name)}</option>`).join('')}</select></div>
+    <div class="f"><label>Дней (0 = бессрочно)</label><input id="gd" type="number" min="0" value="0"></div><div class="f"><label>Лимит открытий (0 = без лимита)</label><input id="go" type="number" min="0" value="0"></div></div>
+    <button class="btn pri" onclick="grant(this)">Выдать доступ</button></div>
+    <div class="sh"><div><h2>Все доступы и покупки</h2><p>${gs.length} записей</p></div><input id="gq" placeholder="Поиск по ID / товару" style="max-width:220px" oninput="filterRows('gq','#gtb tr')"></div>
+    <div class="panel tw" style="padding:6px 12px"><table class="tbl"><thead><tr><th>Пользователь</th><th>Товар</th><th>Источник</th><th>Начало</th><th>Окончание</th><th>Открытия</th><th>Статус</th><th></th></tr></thead><tbody id="gtb">${gs.map(g=>`<tr><td><code>${g.user_id}</code>${g.username?'<br><small>@'+esc(g.username)+'</small>':''}</td><td>${esc(g.product_name)}</td><td>${({order:'Покупка',key:'Ключ',manual:'Вручную'})[g.source]||esc(g.source)}</td><td>${dt(g.starts_at||g.created_at)}</td><td>${dt(g.expires_at)}</td><td>${g.opens_used}${g.max_opens?' / '+g.max_opens:''}</td><td>${stb(g.status)}</td><td>${g.status!=='revoked'?`<button class="btn bad sm" onclick="revokeGrant(${g.id})">Отозвать</button>`:''}</td></tr>`).join('')}</tbody></table></div>`}
+  if(t==='users'){const us=await api('/api/admin/users?q='+encodeURIComponent(S.adm.uq||''));
+    ac.innerHTML=`<div class="sh" style="margin-top:0"><div><h2>Пользователи</h2><p>${us.length} показано</p></div><input id="uq" placeholder="ID, @username, имя" style="max-width:240px" value="${esc(S.adm.uq||'')}" onkeydown="if(event.key==='Enter'){S.adm.uq=this.value;admLoad()}"></div>
+    <div class="panel tw" style="padding:6px 12px"><table class="tbl"><thead><tr><th>Telegram ID</th><th>Имя</th><th>Доступы</th><th>Заказы</th><th>Регистрация</th><th>Был</th><th></th></tr></thead><tbody>${us.map(u=>`<tr><td><code>${u.telegram_id}</code>${u.is_admin?' <span style="color:var(--acc2)">★</span>':''}</td><td><div class="row" style="flex-wrap:nowrap;gap:8px">${ava(u)}<span>${esc(u.first_name||'')} ${u.username?'<small>@'+esc(u.username)+'</small>':''}${u.blocked?' <span class="st s-revoked">блок</span>':''}</span></div></td><td>${u.grants}</td><td>${u.orders}</td><td>${dt(u.created_at)}</td><td>${dt(u.last_seen)}</td><td class="row"><button class="btn gh sm" onclick="userCard(${u.telegram_id})">Открыть</button></td></tr>`).join('')}</tbody></table></div>`}
+  if(t==='requests'){const f=S.adm.rf||'pending',rs=await api('/api/admin/requests?status='+f);if(f==='pending'){S.adm.pending=rs.length;sideRefresh()}
+    ac.innerHTML=`<div class="sh wrapme" style="margin-top:0"><div><h2>• Заявки</h2><p>Сверьте поступление на Сбер, затем примите или отклоните — покупатель сразу получит сообщение в боте</p></div>
+    <div class="chips">${[['pending','Ждут'],['approved','Принятые'],['rejected','Отклонённые'],['all','Все']].map(([k,t])=>`<button class="chip ${f==k?'on':''}" onclick="S.adm.rf='${k}';admLoad()">${t}</button>`).join('')}</div></div>
+    <div class="list">${rs.map((r,i)=>`<article class="req" style="animation-delay:${Math.min(i,8)*40}ms"><div class="rc">${r.cover_url?`<img src="${esc(r.cover_url)}" alt="${esc(r.product_name)}" loading="lazy">`:`<div class="ph">${esc((r.product_name||'H')[0])}</div>`}</div>
+      <div class="rb"><div class="who">${ava(r)}<div style="min-width:0"><b>Пользователь ${esc(uname(r))}</b><small style="color:var(--muted);display:block">ID ${r.user_id} · ${dt(r.submitted_at||r.created_at)} · ${r.source==='site'?'сайт':'бот'}</small></div></div>
+      <div class="bought">купил товар: <b>${esc(r.product_name)}</b> · ${rub(r.price)}</div>
+      ${r.status==='pending'?`<div class="wait">ждёт, пока разрешат доступ</div>`:r.status==='approved'?`<div class="done" style="color:var(--ok)">✓ Принята — доступ выдан</div>`:`<div class="done" style="color:var(--bad)">✕ Отклонена${r.reject_reason?': '+esc(r.reject_reason):''}</div>`}
+      <div class="acts">${r.has_receipt?`<button class="btn gh sm" onclick="viewReceipt('${r.id}')">🧾 Чек</button>`:''}${r.status==='pending'?`${r.has_receipt?`<button class="btn bad sm" onclick="rejectModal('${r.id}')">Отклонить</button><button class="btn ok sm" onclick="approve('${r.id}',this)">Принять</button>`:'<span class="st s-pending">ожидается фото чека</span>'}`:''}</div></div></article>`).join('')||`<div class="empty">${f==='pending'?'Новых заявок нет — всё обработано ✨':'Здесь пока пусто'}</div>`}</div>`}
+  if(t==='settings'){const s=await api('/api/admin/settings');
+    ac.innerHTML=`<div class="panel"><h3>Настройки магазина</h3><p>Хранятся в базе и сразу применяются на сайте и в боте.</p>
+    <div class="fr"><div class="f"><label>Банк</label><input id="s_pay_bank" value="${esc(s.pay_bank)}"></div><div class="f"><label>Номер для перевода</label><input id="s_pay_phone" value="${esc(s.pay_phone)}"></div><div class="f"><label>Получатель</label><input id="s_pay_recipient" value="${esc(s.pay_recipient)}"></div>
+    <div class="f"><label>Username поддержки</label><input id="s_support_username" value="${esc(s.support_username)}"></div><div class="f"><label>Канал</label><input id="s_channel_username" value="${esc(s.channel_username)}"></div></div>
+    <div class="f"><label>Заголовок главной страницы</label><input id="s_site_title" value="${esc(s.site_title)}"></div><div class="f"><label>Описание под заголовком</label><textarea id="s_site_subtitle" rows="2">${esc(s.site_subtitle)}</textarea></div><div class="fr"><div class="f"><label>Подпись счётчика пользователей</label><input id="s_site_counter_label" value="${esc(s.site_counter_label)}"></div><div class="f"><label>Число в счётчике (пусто = реальное)</label><input id="s_site_counter_override" inputmode="numeric" value="${esc(s.site_counter_override)}" placeholder="Автоматически из базы"></div></div><label class="chk f"><input type="checkbox" id="s_site_counter_enabled" ${s.site_counter_enabled==='1'?'checked':''}> Показывать счётчик пользователей сверху</label><div class="f"><label>Объявление на главной (пусто — скрыто)</label><textarea id="s_announcement" rows="2">${esc(s.announcement)}</textarea></div>
+    <label class="chk f"><input type="checkbox" id="s_shop_open" ${s.shop_open==='1'?'checked':''}> Приём заказов открыт</label>
+    <button class="btn pri" onclick="saveSettings(this)">Сохранить</button></div>
+    <div class="panel" style="margin-top:18px"><h3>Системные параметры</h3><p>Задаются переменными окружения (Token.env) и здесь не редактируются.</p>
+    <div class="pay"><div><span>ADMIN_IDS</span><b class="mono">${s._env.admin_ids.join(', ')}</b></div><div><span>SITE_URL</span><b class="mono">${esc(s._env.site_url)}</b></div><div><span>BOT_TOKEN</span><b>${s._env.bot_token_set?'задан':'НЕ ЗАДАН'}</b></div><div><span>База</span><b class="mono">${esc(s._env.db_path)}</b></div></div></div>`}
+ }catch(e){ac.innerHTML=`<div class="empty">${esc(e.message)}</div>`}}
+function filterRows(id,sel){const q=$('#'+id).value.toLowerCase();document.querySelectorAll(sel).forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none')}
+function productForm(id){const p=id?(S.adm.products||[]).find(x=>x.id===id):null;
+  modal(`<button class="x" onclick="close()">×</button><div class="mdb"><h2>${p?'Редактирование #'+p.id:'Новый товар'}</h2><p class="desc">HTML-файл и обложка хранятся на сервере, информация — в базе данных.</p>
+  <div class="f"><label>Название</label><input id="fn" maxlength="100" value="${esc(p?p.name:'')}"></div>
+  <div class="f"><label>Описание</label><textarea id="fd" maxlength="3000">${esc(p?p.description:'')}</textarea></div>
+  <div class="fr"><div class="f"><label>Стоимость, ₽</label><input id="fp" type="number" min="0" value="${p?p.price:''}"></div><div class="f"><label>Срок доступа, дней (0 = бессрочно)</label><input id="ft" type="number" min="0" value="${p?p.duration_days:0}"></div></div>
+  <div class="f"><label>HTML-файл продукта ${p?'(оставьте пустым, чтобы не менять)':''} · до 20 МБ</label><div class="drop" id="dh"><input type="file" id="fh" accept=".html,.htm,text/html" onchange="pick(this,'dh')"><span>${p?'Текущий файл сохранён':'Выберите .html'}</span></div></div>
+  <div class="f"><label>Обложка JPG/PNG/WEBP · до 5 МБ</label><div class="drop" id="dc"><input type="file" id="fc" accept="image/jpeg,image/png,image/webp" onchange="pick(this,'dc')"><span>${p&&p.cover_url?'Обложка загружена — выберите новую для замены':'Выберите изображение'}</span></div></div>
+  <label class="chk f"><input type="checkbox" id="fa" ${!p||p.active?'checked':''}> Показывать в каталоге</label>
+  <button class="btn pri w" onclick="saveProduct(${id||0},this)">${p?'Сохранить':'Опубликовать'}</button></div>`)}
+function pick(i,d){$('#'+d).classList.add('has');$('#'+d+' span').textContent=i.files[0]?i.files[0].name:''}
+async function saveProduct(id,btn){const fd=new FormData();fd.append('name',$('#fn').value);fd.append('description',$('#fd').value);fd.append('price',$('#fp').value);fd.append('duration_days',$('#ft').value||'0');fd.append('active',$('#fa').checked?'1':'0');
+  const h=$('#fh').files[0],c=$('#fc').files[0];if(!id&&!h)return toast('Загрузите HTML-файл продукта','bad');if(!$('#fn').value.trim())return toast('Укажите название','bad');if($('#fp').value==='')return toast('Укажите стоимость','bad');
+  if(h)fd.append('file',h);if(c)fd.append('cover',c);busy(btn,1);
+  try{await api('/api/admin/products'+(id?'/'+id:''),{method:'POST',body:fd});close();toast(id?'Товар сохранён':'Товар опубликован');await loadProducts();S.admTab='products';vAdmin()}catch(e){toast(e.message,'bad')}busy(btn,0)}
+async function toggleP(id,a,btn){busy(btn,1);try{const fd=new FormData();fd.append('active',String(a));await api('/api/admin/products/'+id,{method:'POST',body:fd});toast(a?'Товар включён':'Товар отключён');await loadProducts();admLoad()}catch(e){toast(e.message,'bad');busy(btn,0)}}
+async function delP(id){if(!await confirmBox('Товар будет удалён из каталога и админки, ключи к нему отозваны. История покупок сохранится.','Удалить'))return;try{await api('/api/admin/products/'+id,{method:'DELETE'});toast('Товар удалён');await loadProducts();admLoad()}catch(e){toast(e.message,'bad')}}
+async function grant(btn){const u=+$('#gu').value;if(!u)return toast('Укажите Telegram ID','bad');busy(btn,1);try{const r=await api('/api/admin/grant',{json:{user_id:u,product_id:+$('#gp').value,days:+$('#gd').value||0,max_opens:+$('#go').value||0}});toast('Доступ выдан до: '+dt(r.expires_at));admLoad()}catch(e){toast(e.message,'bad');busy(btn,0)}}
+async function revokeGrant(id){if(!await confirmBox('Отозвать доступ? Пользователь сразу потеряет возможность открыть продукт.','Отозвать'))return;try{await api('/api/admin/grants/'+id+'/revoke',{method:'POST'});toast('Доступ отозван');admLoad()}catch(e){toast(e.message,'bad')}}
+async function approve(id,btn){if(!await confirmBox('Деньги поступили на счёт? Доступ откроется сразу, покупатель получит сообщение «Вашу заявку приняли».','Принять',false))return;
+  busy(btn,1);try{const r=await api('/api/admin/orders/'+id+'/review',{json:{action:'approve'}});toast(r.already_processed?'Заявка уже была обработана':'Заявка принята, доступ выдан');admLoad()}catch(e){toast(e.message,'bad');busy(btn,0)}}
+const REASONS=[['nopay','Оплата не поступила на счёт'],['sum','Сумма перевода не совпадает с ценой'],['receipt','Чек не подтверждает оплату']];
+function rejectModal(id){modal(`<button class="x" onclick="close()">×</button><div class="mdb"><h2>Отклонить заявку</h2><p class="desc">Покупатель увидит причину в боте и сможет написать в поддержку или оформить заказ заново.</p>
+  <div class="reasons">${REASONS.map(([k,t],i)=>`<label><input type="radio" name="rr" value="${k}" ${i?'':'checked'}>${t}</label>`).join('')}<label><input type="radio" name="rr" value="custom">Своя причина</label></div>
+  <textarea id="rrt" class="f" maxlength="300" placeholder="Напишите причину (для «Своя причина»)" oninput="document.querySelector('input[value=custom]').checked=true"></textarea>
+  <button class="btn bad w" onclick="doReject('${id}',this)">Отклонить заявку</button></div>`)}
+async function doReject(id,btn){const v=document.querySelector('input[name=rr]:checked').value,reason=v==='custom'?$('#rrt').value.trim():v;if(!reason)return toast('Напишите причину','bad');
+  busy(btn,1);try{const r=await api('/api/admin/orders/'+id+'/review',{json:{action:'reject',reason}});close();toast(r.already_processed?'Заявка уже была обработана':'Заявка отклонена');admLoad()}catch(e){toast(e.message,'bad');busy(btn,0)}}
+async function viewReceipt(id){try{const r=await fetch('/api/admin/receipt/'+id,{credentials:'same-origin',headers:{Authorization:'Bearer '+(localStorage.getItem('hz_t')||'')}});if(!r.ok)throw Error('Чек недоступен');const b=await r.blob(),u=URL.createObjectURL(b);
+  modal(`<button class="x" onclick="close()">×</button><div class="mdb"><h2>Чек ${esc(id)}</h2>${b.type.startsWith('image/')?`<img src="${u}" style="width:100%;border-radius:12px">`:`<iframe src="${u}" style="width:100%;height:70vh;border:0;border-radius:12px;background:#fff"></iframe>`}</div>`)}catch(e){toast(e.message,'bad')}}
+async function userCard(uid){try{const u=await api('/api/admin/users/'+uid);
+  modal(`<button class="x" onclick="close()">×</button><div class="mdb"><div class="row" style="margin-bottom:8px">${ava({...u,avatar_url:u.avatar_url},'ava" style="width:52px;height:52px;font-size:18px')}</div><h2>${esc(u.first_name||'Пользователь')} ${u.username?'<small style="color:var(--muted)">@'+esc(u.username)+'</small>':''}</h2><p class="desc">ID <code>${u.telegram_id}</code> · с ${dt(u.created_at)}</p>
+  <h3 style="font:700 15px var(--disp)">Доступы</h3><div class="list f">${u.grants.map(g=>`<div class="li"><div class="tx"><b>${esc(g.name)}</b><small>до ${dt(g.expires_at)}</small></div>${stb(g.status)}</div>`).join('')||'<small style="color:var(--muted)">нет</small>'}</div>
+  <h3 style="font:700 15px var(--disp)">Заказы</h3><div class="list f">${u.orders.map(o=>`<div class="li"><div class="tx"><b>${esc(o.product_name)} · ${rub(o.price)}</b><small>${dt(o.created_at)}</small></div>${stb(o.status)}</div>`).join('')||'<small style="color:var(--muted)">нет</small>'}</div>
+  <div class="row"><button class="btn gh grow" onclick="close();S.admTab='grants';vAdmin();setTimeout(()=>{$('#gu').value=${u.telegram_id}},400)">Выдать доступ</button>${u.is_admin?'':`<button class="btn ${u.blocked?'ok':'bad'} grow" onclick="blockU(${u.telegram_id},${u.blocked?0:1})">${u.blocked?'Разблокировать':'Заблокировать'}</button>`}</div></div>`)}catch(e){toast(e.message,'bad')}}
+async function blockU(uid,b){if(b&&!await confirmBox('Заблокировать пользователя на сайте?','Заблокировать'))return;try{await api('/api/admin/users/'+uid+'/block',{json:{blocked:!!b}});close(true);toast(b?'Заблокирован':'Разблокирован');admLoad()}catch(e){toast(e.message,'bad')}}
+async function saveSettings(btn){const d={};['pay_bank','pay_phone','pay_recipient','support_username','channel_username','announcement','site_title','site_subtitle','site_counter_label','site_counter_override'].forEach(k=>d[k]=$('#s_'+k).value);d.site_counter_enabled=$('#s_site_counter_enabled').checked?'1':'0';d.shop_open=$('#s_shop_open').checked?'1':'0';busy(btn,1);
+  try{await api('/api/admin/settings',{json:d});S.cfg=await api('/api/config');toast('Настройки сохранены')}catch(e){toast(e.message,'bad')}busy(btn,0)}
+boot();
+</script>
+</body>
+</html>
